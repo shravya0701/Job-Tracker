@@ -1,0 +1,110 @@
+.container-home {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.left-panel {
+  flex: 1;
+  background-color: #9b59b6; /* Lilac */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.left-panel h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.left-panel p {
+  font-size: 1.1rem;
+  text-align: center;
+  max-width: 300px;
+}
+
+.left-panel button {
+  flex: 1;
+  background-color: #9b59b6;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.left-panel button:hover {
+  background-color: white;
+  color: #9b59b6;
+}
+
+.emoji-display {
+  font-size: 100px;
+  margin-bottom: 1rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-image {
+  width: 220px;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+.right-panel {
+  flex: 1;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  width: 80%;
+  max-width: 400px;
+}
+
+.login-box input {
+  margin-bottom: 1rem;
+}
+
+.login-box button {
+  background-color: #9b59b6;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  color: white;
+  border-radius: 25px;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.login-box button:hover {
+  background-color: #8e44ad;
+}

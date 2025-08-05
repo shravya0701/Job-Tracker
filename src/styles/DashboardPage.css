@@ -1,0 +1,286 @@
+
+/* Import Poppins font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+.dashboard-wrapper {
+  padding: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8f8f8;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Header layout */
+.dashboard-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Pie chart card */
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  animation: fadeIn 1s ease;
+}
+
+/* Title */
+.title-card {
+  text-align: center;
+}
+.title-card h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: #5e3a87;
+}
+.title-card p {
+  margin: 0;
+  color: #666;
+}
+
+/* Stats */
+.stats-card {
+  background: white;
+  border-radius: 12px;
+  padding: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.stats-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.stats-card td {
+  padding: 0.4rem 0.6rem;
+  font-weight: 500;
+}
+
+/* Settings icon */
+.settings-icon {
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #5e3a87;
+  transition: transform 0.2s;
+}
+.settings-icon:hover {
+  transform: rotate(20deg);
+}
+
+/* Search bar */
+.search-bar {
+  margin: 1rem 0;
+}
+.search-bar input {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Add Application Button */
+.add-button-container {
+  margin-bottom: 1rem;
+}
+.btn-add-application {
+  background: #9b59b6;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-add-application:hover {
+  background: #884ea0;
+  transform: translateY(-2px);
+}
+
+/* Applications table */
+.applications-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeUp 0.8s ease;
+}
+.applications-table th, .applications-table td {
+  padding: 0.8rem;
+  text-align: left;
+}
+.applications-table tbody tr {
+  transition: background 0.2s;
+}
+.applications-table tbody tr:hover {
+  background: #f3e9fa;
+  cursor: pointer;
+}
+.delete-icon {
+  color: #c0392b;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.delete-icon:hover {
+  color: red;
+}
+
+/* Status dropdown */
+.applications-table select {
+  border: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Modal */
+.custom-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.custom-modal {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: fadeIn 0.4s ease;
+}
+.custom-modal input, .custom-modal textarea, .custom-modal select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Notifications */
+.notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 3000;
+  animation: slideIn 0.5s ease;
+}
+.notification.achieved {
+  border-left: 6px solid #58d68d;
+}
+.notification.missed {
+  border-left: 6px solid #f5b7b1;
+}
+.notification button {
+  margin-left: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Confetti animation */
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2500;
+  background-image:
+    radial-gradient(circle, #ff9ff3 10%, transparent 10%),
+    radial-gradient(circle, #feca57 10%, transparent 10%),
+    radial-gradient(circle, #48dbfb 10%, transparent 10%),
+    radial-gradient(circle, #1dd1a1 10%, transparent 10%);
+  background-size: 10px 10px;
+  animation: confettiFall 5s linear forwards;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from { transform: translateX(150%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes confettiFall {
+  0% { background-position: 0 -50px, 50px -100px, 100px -150px, 150px -200px; }
+  100% { background-position: 0 800px, 50px 750px, 100px 700px, 150px 650px; }
+}
+
+
+/* Title */
+.title-card {
+  text-align: center;
+}
+.title-card h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #5e3a87;
+}
+.title-card p {
+  margin: 0;
+  color: #5e3a87;
+  font-size: 2rem;
+}
+
+/* Modal Actions Buttons */
+.modal-actions button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Save Button */
+.modal-actions button:first-child {
+  background: #9b59b6;
+  color: white;
+}
+.modal-actions button:first-child:hover {
+  background: #884ea0;
+  transform: translateY(-2px);
+}
+
+/* Cancel Button */
+.modal-actions button:last-child {
+  background: #e0e0e0;
+  color: #333;
+}
+.modal-actions button:last-child:hover {
+  background: #ccc;
+  transform: translateY(-2px);
+}
+
+.pie-slice {
+  transition: transform 0.2s ease;
+  transform-origin: center;
+}
+.pie-slice:hover {
+  transform: scale(1.05);
+}
